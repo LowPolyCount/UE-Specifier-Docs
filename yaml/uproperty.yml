@@ -82,7 +82,7 @@ specifiers:
         UPROPERTY(EditAnywhere)
         int32 EditAnywhereNumber;
     documentation:
-      text: Indicates that this property can be edited by property windows, on archetypes and instances. This Specifier is incompatible with any of the the "Visible" Specifiers.
+      text: Indicates that this property can be edited by property windows, on archetypes and instances. This Specifier is incompatible with any of the "Visible" Specifiers.
       source: https://dev.epicgames.com/documentation/en-us/unreal-engine/property-specifiers
     images: [ /uproperty/visibility-defaults-selected.png, /uproperty/visibility-instance-selected.jpg ]
   - name: EditInstanceOnly
@@ -1843,14 +1843,35 @@ specifiers:
     subgroup: Class
     position: meta
     type: string
-    type-comment: Interface name without `I` prefix. 
+    comment: Only classes that implement the given interface will be shown in the class picker. Used specifically for TSubclassOf and TSoftClassPtr
+    type-comment: Class Path
+    related: [ObjectMustImplement]
+    incompatible: [ObjectMustImplement]
     documentation:
       text: Used for Subclass and SoftClass properties. Indicates the selected class must implement a specific interface
-      source: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/UM_3
-    samples:
-      - |
-        UPROPERTY(EditAnywhere, meta=(MustImplement="InteractibleInterface"))
+      source: https://docs.unrealengine.com/4.27/en-US/API/Runtime/CoreUObject/UObject/UM_3/
+      samples:
+        - |
+        // Only Actor Classes that implement IViewportSelectableObject will show in the dropdown
+        UPROPERTY(EditAnywhere, meta=(MustImplement="/Script/Engine.ViewportSelectableObject"))
         TSubclassOf<AActor> InteractibleActor;
+  - name: ObjectMustImplement
+    group: Pickers
+    subgroup: Class
+    position: meta
+    type: string
+    type-comment: Class Path
+    related: [MustImplement]
+    incompatible: [MustImplement]
+    comment: Like MustImplement, but used for an instance of an object instead of a class. 
+    documentation:
+      text: Used for object properties. Indicates the selected object must be of a class which implements a specific interface
+      source: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UM_3
+      samples:
+        - |
+        // Only widgets that implement ICommonBoundActionButtonInterface will be shown in the picker
+        UPROPERTY(Instanced, EditAnywhere, Meta=(ObjectMustImplement="/Script/CommonUI.CommonBoundActionButtonInterface"))
+        TObjectPtr<UWidget> ObjectInstance;      
   - name: ShowTreeView
     group: Pickers
     subgroup: Class
